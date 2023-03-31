@@ -17,3 +17,6 @@
 
 
 ![image](https://user-images.githubusercontent.com/81501225/229106010-98606ab2-2a06-4c26-babe-2a667584e1f9.png)
+
+# Spring Securtiy安全
+不是前端发起的所有请求后端都无脑进行响应的，后端需要对请求发起者做一个身份鉴定，看他是普通用户还是管理员，某些请求普通用户是没有权限使用的。Spring Securtiy就承担了身份鉴定，权限鉴定的工作。
