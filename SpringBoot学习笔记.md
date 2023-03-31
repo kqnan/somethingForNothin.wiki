@@ -51,3 +51,8 @@ mybatis把数据表中的字段封装成实体类。实体类创建方法：
 * 实现Serializable
 * @TableId 修饰主键字段![image](https://user-images.githubusercontent.com/81501225/229119051-1ff84fc5-1c27-4c51-839e-8dd5d4db9bfe.png)
 * @TableField 修饰一般字段![image](https://user-images.githubusercontent.com/81501225/229119359-bd29097d-c42c-4ec2-a728-ce94321db201.png)
+## mapper类
+* @Mapper注解，并继承BaseMapper ![image](https://user-images.githubusercontent.com/81501225/229123539-5e912f95-91a6-4b66-b709-756152ed18cd.png)
+* 运行时Mybatis会自动装配Mapper，在Service中直接调用即可
+* 可以定义方法，并绑定方法对应的sql语句![image](https://user-images.githubusercontent.com/81501225/229123831-f07542cd-139f-4db2-99b8-3449ec7571e2.png)
+
