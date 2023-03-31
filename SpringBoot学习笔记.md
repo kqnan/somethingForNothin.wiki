@@ -55,4 +55,7 @@ mybatis把数据表中的字段封装成实体类。实体类创建方法：
 * @Mapper注解，并继承BaseMapper ![image](https://user-images.githubusercontent.com/81501225/229123539-5e912f95-91a6-4b66-b709-756152ed18cd.png)
 * 运行时Mybatis会自动装配Mapper，在Service中直接调用即可
 * 可以定义方法，并绑定方法对应的sql语句![image](https://user-images.githubusercontent.com/81501225/229123831-f07542cd-139f-4db2-99b8-3449ec7571e2.png)
+## xml文件
+* 用于配置实体类的字段到数据表字段的映射![image](https://user-images.githubusercontent.com/81501225/229128248-92708daa-3d60-49e4-ab44-cb0028b2562e.png)
+
 
