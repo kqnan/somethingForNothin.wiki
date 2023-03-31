@@ -43,3 +43,11 @@ AuthController请求生成一个验证码
 ![AuthController验证码功能实现流程](https://user-images.githubusercontent.com/81501225/229112498-9971fdeb-4133-474d-aec9-4d234a32da4a.jpg)
 CaptchaFilter过滤器，只针对/login请求
 ![image](https://user-images.githubusercontent.com/81501225/229113332-4dd39499-4ac1-4f2e-bafa-2da4c43ddb4e.png)
+
+# Mybatis
+## entity实体类
+mybatis把数据表中的字段封装成实体类。实体类创建方法：
+* @TableName，用于修饰实体类![image](https://user-images.githubusercontent.com/81501225/229119263-8f6d8f86-0733-4c62-b7cc-37441e022886.png)
+* 实现Serializable
+* @TableId 修饰主键字段![image](https://user-images.githubusercontent.com/81501225/229119051-1ff84fc5-1c27-4c51-839e-8dd5d4db9bfe.png)
+* @TableField 修饰一般字段![image](https://user-images.githubusercontent.com/81501225/229119359-bd29097d-c42c-4ec2-a728-ce94321db201.png)
