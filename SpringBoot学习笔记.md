@@ -20,3 +20,23 @@
 
 # Spring Securtiy安全
 不是前端发起的所有请求后端都无脑进行响应的，后端需要对请求发起者做一个身份鉴定，看他是普通用户还是管理员，某些请求普通用户是没有权限使用的。Spring Securtiy就承担了身份鉴定，权限鉴定的工作。
+## 过滤器链
+当引入了Spring Securtiy后，对于每一个Http请求，都进入一个过滤器链，只有请求符合了所有过滤器链的鉴定，才能真正的进行处理。 框架默认的过滤器链中一共有十多个过滤器，但目前只需要关注图中的三个：
+* 登录过滤器，判断请求者是否已经登录了。如果请求者没登录，则抛出AuthenticationExcetion
+* ExceptionTranslationFilter，当过滤器链中任何一个过滤器抛出了AccessDeniedException和AuthenticationExcetion时，就会调用这个过滤器进行处理
+* FilterSecurityInterceptor，判断请求者是否有使用这个请求的权限，若没有，则抛出AccessDeniedException
+![spring securtiy](https://user-images.githubusercontent.com/81501225/229107475-04e794df-db70-429e-9911-ab953e4565fc.jpg)
+## 登录和JWT（Json Web Token）过滤器
+**Json Web Token：在登录后给前端返回一个token，那么前端之后的请求只需要带上token就能越过登陆过滤器**  
+很多时候我们需要自定义过滤器，因为不可能每次请求之前都登录一次，登录一次，那么在退出登录之前都应该不需要再登录就能使用各种请求。因此，很多时候在登录过滤器前插入一个JWT过滤器。
+![denglujiaoyan](https://user-images.githubusercontent.com/81501225/229109928-bc7cd505-fb93-4963-92cb-3e6fb934c930.jpg)
+
+具体实现方式：  
+JwtAuthenticationFilter
+![image](https://user-images.githubusercontent.com/81501225/229111631-00cff73b-478b-4541-a3d5-2864e7a2c2ae.png)
+SecurityConfig  
+![image](https://user-images.githubusercontent.com/81501225/229111734-9d457f76-4d00-4f12-ae2c-ec0daabd462a.png)
+
+## 验证码的实现
+本项目还实现了登录前验证码的功能，用到的依赖是**com.google.code.kaptcha** ，用来生成验证码。具体流程如下：
+![AuthController验证码功能实现流程](https://user-images.githubusercontent.com/81501225/229112498-9971fdeb-4133-474d-aec9-4d234a32da4a.jpg)
