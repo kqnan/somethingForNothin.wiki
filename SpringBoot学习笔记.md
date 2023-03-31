@@ -39,4 +39,7 @@ SecurityConfig
 
 ## 验证码的实现
 本项目还实现了登录前验证码的功能，用到的依赖是**com.google.code.kaptcha** ，用来生成验证码。具体流程如下：
+AuthController请求生成一个验证码
 ![AuthController验证码功能实现流程](https://user-images.githubusercontent.com/81501225/229112498-9971fdeb-4133-474d-aec9-4d234a32da4a.jpg)
+CaptchaFilter过滤器，只针对/login请求
+![image](https://user-images.githubusercontent.com/81501225/229113332-4dd39499-4ac1-4f2e-bafa-2da4c43ddb4e.png)
