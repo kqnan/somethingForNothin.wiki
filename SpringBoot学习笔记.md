@@ -58,4 +58,4 @@ mybatis把数据表中的字段封装成实体类。实体类创建方法：
 ## xml文件
 * 用于配置实体类的字段到数据表字段的映射![image](https://user-images.githubusercontent.com/81501225/229128248-92708daa-3d60-49e4-ab44-cb0028b2562e.png)
 
-
+# WebConfig与限流
