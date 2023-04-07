@@ -60,13 +60,26 @@ mybatis把数据表中的字段封装成实体类。实体类创建方法：
 
 # 拦截器与限流
 在Spring框架中，HandlerInterceptor是一种拦截器（interceptor）类型，用于拦截请求并进行预处理或后处理。它可以在请求到达Controller之前或者Controller处理完毕之后，对请求或响应进行一些额外的处理，如记录日志、鉴权、参数校验、请求时间统计等。HandlerInterceptor主要用于在请求处理过程中，对请求进行拦截和处理，常见的应用场景有：
-
 * 鉴权：对请求进行身份认证和权限验证。
 * 日志记录：记录请求的基本信息、请求参数、响应结果等。
 * 参数校验：对请求参数进行校验，确保参数的正确性。
 * 请求时间统计：记录请求处理的时间，便于系统性能分析。
-* 跨域请求处理：处理跨域请求相关的逻辑。
+* 跨域请求处理：处理跨域请求相关的逻辑。  
+* 限流
 在Spring MVC中，HandlerInterceptor是通过实现HandlerInterceptor接口来定义的。HandlerInterceptor接口中有三个方法，分别是preHandle、postHandle和afterCompletion，分别用于请求处理前、请求处理后和请求完成后的处理。其中，preHandle方法在请求到达Controller之前被调用，postHandle方法在Controller处理完毕后调用，而afterCompletion方法则是在视图渲染完毕之后被调用。通过实现这些方法，我们可以对请求进行拦截和处理，并在需要的时候对请求进行修改或重定向。
+
+## 在本项目自定义限流拦截器
+### 1.定义RateLimit限流注解
+![image](https://user-images.githubusercontent.com/81501225/230598261-31268aa5-01cb-45c8-b5d5-ec396eafe875.png)
+定义后，可以在控制器中使用这个注解，表明这个方法受到限流
+### 2.实现HandlerInterceptor接口中的preHandle方法
+![image](https://user-images.githubusercontent.com/81501225/230597719-88e2ba4a-0c74-47cf-bcec-bfdeaca6bb6f.png)
+### 3.解析RateLimit中的参数
+![image](https://user-images.githubusercontent.com/81501225/230598637-a7077c5a-1aef-429d-a36c-690c8614795f.png)
+### 4.调用Lua脚本，查询redis，并根据结果判定是否超过限流次数
+![image](https://user-images.githubusercontent.com/81501225/230598787-09d69972-eb63-4807-84ee-73d0d7f3ad80.png)
+* Redis内建了lua解释器，java中使用RedisTemplate类方法执行lua。
+* 本项目lua脚本，创建一个令牌桶，接口调用一次，令牌减少一个，用完时更新桶。若更新间隔小于某个值，则返回-1.否则返回1
 
 
 
