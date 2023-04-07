@@ -58,7 +58,19 @@ mybatis把数据表中的字段封装成实体类。实体类创建方法：
 ## xml文件
 * 用于配置实体类的字段到数据表字段的映射![image](https://user-images.githubusercontent.com/81501225/229128248-92708daa-3d60-49e4-ab44-cb0028b2562e.png)
 
-# WebConfig与限流
+# 拦截器与限流
+在Spring框架中，HandlerInterceptor是一种拦截器（interceptor）类型，用于拦截请求并进行预处理或后处理。它可以在请求到达Controller之前或者Controller处理完毕之后，对请求或响应进行一些额外的处理，如记录日志、鉴权、参数校验、请求时间统计等。HandlerInterceptor主要用于在请求处理过程中，对请求进行拦截和处理，常见的应用场景有：
+
+* 鉴权：对请求进行身份认证和权限验证。
+* 日志记录：记录请求的基本信息、请求参数、响应结果等。
+* 参数校验：对请求参数进行校验，确保参数的正确性。
+* 请求时间统计：记录请求处理的时间，便于系统性能分析。
+* 跨域请求处理：处理跨域请求相关的逻辑。
+在Spring MVC中，HandlerInterceptor是通过实现HandlerInterceptor接口来定义的。HandlerInterceptor接口中有三个方法，分别是preHandle、postHandle和afterCompletion，分别用于请求处理前、请求处理后和请求完成后的处理。其中，preHandle方法在请求到达Controller之前被调用，postHandle方法在Controller处理完毕后调用，而afterCompletion方法则是在视图渲染完毕之后被调用。通过实现这些方法，我们可以对请求进行拦截和处理，并在需要的时候对请求进行修改或重定向。
+
+
+
+
 # Redis的使用
 * 缓存频繁调用的接口
 ![image](https://user-images.githubusercontent.com/81501225/230593881-f049faa5-d7fc-4b6d-8f92-5a7588922509.png)
