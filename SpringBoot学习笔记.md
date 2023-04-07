@@ -59,3 +59,6 @@ mybatis把数据表中的字段封装成实体类。实体类创建方法：
 * 用于配置实体类的字段到数据表字段的映射![image](https://user-images.githubusercontent.com/81501225/229128248-92708daa-3d60-49e4-ab44-cb0028b2562e.png)
 
 # WebConfig与限流
+# Redis的使用
+* 缓存频繁调用的接口
+![image](https://user-images.githubusercontent.com/81501225/230593881-f049faa5-d7fc-4b6d-8f92-5a7588922509.png)
