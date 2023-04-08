@@ -84,6 +84,5 @@ mybatis把数据表中的字段封装成实体类。实体类创建方法：
 
 
 
-# Redis的使用
-* 缓存频繁调用的接口
-![image](https://user-images.githubusercontent.com/81501225/230593881-f049faa5-d7fc-4b6d-8f92-5a7588922509.png)
+# 排行榜
+![image](https://user-images.githubusercontent.com/81501225/230707241-a0490147-b3ee-4295-9cb4-03d0e6f66de2.png)
