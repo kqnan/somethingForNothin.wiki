@@ -86,3 +86,14 @@ mybatis把数据表中的字段封装成实体类。实体类创建方法：
 
 # 排行榜
 ![image](https://user-images.githubusercontent.com/81501225/230707241-a0490147-b3ee-4295-9cb4-03d0e6f66de2.png)
+Controller 
+
+![image](https://user-images.githubusercontent.com/81501225/230707378-52e4baaf-bbab-414c-bf78-d3bacdf89858.png)
+Service 
+
+![image](https://user-images.githubusercontent.com/81501225/230707402-08a40b18-fa2d-44d0-96a6-4ee87037f86d.png)
+* @Transactional 它能保证方法内多个数据库操作要么同时成功、要么同时失败
+
+调用的mybatis框架下的方法，此方法绑定的SQL语句实现了真正的排行功能：  
+![image](https://user-images.githubusercontent.com/81501225/230707460-54f06f1e-a737-4aac-8438-0c53394888bc.png)
+
