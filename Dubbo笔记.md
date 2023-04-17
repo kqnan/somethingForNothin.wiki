@@ -3,6 +3,9 @@ Apache Dubbo 是一款易用、高性能的 WEB 和 RPC 框架，所谓RPC就是
 
 # SpringBoot整合Dubbo  
 
+![image](https://user-images.githubusercontent.com/81501225/232372587-2e8fab94-c1a1-4e5b-93fd-a6ff3d9c296f.png)
+
+
 ## 开启注册中心，一般用Zookeeper  
 
 对于一个微服务化的应用来说，注册中心是不可或缺的一个组件。只有通过注册中心，消费端才可以成功发现服务端的地址信息，进而进行调用。这里从官网上下载Zookeeper后，直接双击启动脚本即可开启Zookeeper。
