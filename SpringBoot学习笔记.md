@@ -98,3 +98,22 @@ Service
 调用的mybatis框架下的方法，此方法绑定的SQL语句实现了真正的排行功能：  
 ![image](https://user-images.githubusercontent.com/81501225/230707460-54f06f1e-a737-4aac-8438-0c53394888bc.png)
 
+# 异步
+Spring的每一个controller都是串行的，这意味着，当很多个相同路由的请求进来时，controller是一个个按先后顺序处理的，那么如果其中一个阻塞了，后面的也会跟着阻塞。那么对于一些IO操作比较多的业务，响应速度就会慢很多，因此需要用异步。    
+异步调用的流程图如下：
+![image](https://user-images.githubusercontent.com/81501225/233764950-ac28d3ac-0aaf-475b-a0c7-c1925d6d6a43.png)    
+具体实现方式：   
+首先开启异步：在启动类加上@EnableAsync注解   
+
+第一种：在控制器返回DeferredResult<T> 对象（意思为延迟结果）  
+
+![image](https://user-images.githubusercontent.com/81501225/233765384-0d908cbc-fbec-4353-be5b-7b72aa29813b.png)  
+原理：控制器立刻把DefferredResult返回。然后Spring把这个对象放到一个列表，轮询这个列表。当列表中有超时的，或者完成了的，那就新建一个线程，去处理。  
+
+第二种：在控制器返回WebAsyncTask<T>对象   
+![image](https://user-images.githubusercontent.com/81501225/233765522-2255230e-8d5d-424d-bd0c-836cc614b30c.png)   
+与第一种的区别，这种要求你把具体的任务先写好，然后提交给Spring框架，由框架创建线程并负责执行。重点是，每有一个请求，就会创建一个线程去跑，这样其实很不好，因为有时候可以多个任务跑在同一个线程，甚至用协程的方式跑任务。那么用DefferredResult就很灵活了。   
+
+
+
+
